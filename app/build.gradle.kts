@@ -25,8 +25,8 @@ android {
         minSdk = 26
         targetSdk = 34
         // CI (Gitea Actions) setzt -PciVersionCode/-PciVersionName pro Build
-        versionCode = (project.findProperty("ciVersionCode") as? String)?.toIntOrNull() ?: 19
-        versionName = (project.findProperty("ciVersionName") as? String) ?: "1.5.8"
+        versionCode = (project.findProperty("ciVersionCode") as? String)?.toIntOrNull() ?: 20
+        versionName = (project.findProperty("ciVersionName") as? String) ?: "1.5.9"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -145,7 +145,7 @@ dependencies {
     // Fest gepinnt für reproduzierbare Builds (F-Droid). Health-Check/Hotfix gegen den
     // neuesten Stand: ./gradlew -PnewpipeVersion=dev-SNAPSHOT --refresh-dependencies ...
     // URLEncoder-Crash via coreLibraryDesugaring behoben
-    val newpipeVersion = (project.findProperty("newpipeVersion") as? String) ?: "v0.26.5"
+    val newpipeVersion = (project.findProperty("newpipeVersion") as? String) ?: "v0.27.1"
     implementation("com.github.TeamNewPipe:NewPipeExtractor:$newpipeVersion") {
         isChanging = newpipeVersion.endsWith("SNAPSHOT")
     }
