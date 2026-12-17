@@ -1,0 +1,1 @@
+- YouTube-Wiedergabe funktioniert wieder: NewPipe Extractor aktualisiert (v0.27.1)
