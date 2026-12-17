@@ -172,10 +172,6 @@ jobs:
             Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: bash .github/scripts/report-issue.sh
 
-      - name: Lauf als fehlgeschlagen markieren
-        if: steps.test.outcome == 'failure'
-        run: exit 1
-
   healthcheck:
     needs: [resolve, pinned]
     if: >-
@@ -405,3 +401,21 @@ jobs:
     with:
       tag: ${{ needs.hotfix.outputs.tag }}
     secrets: inherit
+
+  # Rot nur, wenn das veröffentlichte Release kaputt ist und kein Hotfix erschien
+  verdict:
+    needs: [pinned, publish]
+    if: ${{ !cancelled() && needs.pinned.outputs.broken == 'true' && inputs.test_hotfix != true }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hotfix veröffentlicht?
+        env:
+          RESULT: ${{ needs.publish.result }}
+          RELEASE: ${{ needs.pinned.outputs.release }}
+        run: |
+          if [ "$RESULT" = success ]; then
+            echo "Release $RELEASE war kaputt, Hotfix wurde veröffentlicht." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error::Release $RELEASE kann YouTube nicht mehr dekodieren und es wurde kein Hotfix veröffentlicht"
+            exit 1
+          fi
